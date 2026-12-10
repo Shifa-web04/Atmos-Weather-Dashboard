@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATMOS | Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="topbar">
+            <a href="#" class="logo">ATMOS<span>.</span></a>
+
+            <div class="topbar-right">
+                <span class="live-status">
+                    <span class="status-dot"></span>
+                    LIVE WEATHER
+                </span>
+                <span class="topbar-date" id="topbarDate"></span>
+            </div>
+        </header>
+
+        <main class="dashboard">
+
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">WEATHER OVERVIEW</p>
+                    <h1>Your sky, <span>decoded.</span></h1>
+                    <p class="subtitle">A little clarity about the world outside.</p>
+                </div>
+
+                <form class="search-box" id="searchForm">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search any city..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit">Search</button>
+                </form>
+            </section>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <section class="weather-hero" id="weatherHero">
+
+                <div class="hero-content">
+                    <div class="location">
+                        <span class="location-pin">⌖</span>
+                        <span id="cityName">Karachi</span>
+                        <span class="country" id="countryName">PK</span>
+                    </div>
+
+                    <p class="current-date" id="currentDate"></p>
+
+                    <div class="temperature-row">
+                        <h2 id="temperature">--°</h2>
+                        <div class="weather-symbol" id="weatherIcon">☀️</div>
+                    </div>
+
+                    <p class="weather-description" id="weatherDescription">
+                        Getting the latest weather...
+                    </p>
+
+                    <p class="feels-like">
+                        Feels like <span id="feelsLike">--°</span>
+                    </p>
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="sun-glow"></div>
+                    <div class="hero-caption">THE SKY RIGHT NOW</div>
+                </div>
+
+                <div class="unit-toggle">
+                    <button class="unit-btn active" id="celsiusBtn">°C</button>
+                    <button class="unit-btn" id="fahrenheitBtn">°F</button>
+                </div>
+
+            </section>
+
+            <section class="details-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">THE DETAILS</p>
+                        <h2>Weather conditions</h2>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+
+                    <article class="detail-card">
+                        <span class="detail-icon">💧</span>
+                        <p>Humidity</p>
+                        <h3 id="humidity">--%</h3>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-icon">🌬️</span>
+                        <p>Wind speed</p>
+                        <h3 id="windSpeed">-- km/h</h3>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-icon">🌡️</span>
+                        <p>Pressure</p>
+                        <h3 id="pressure">-- hPa</h3>
+                    </article>
+
+                    <article class="detail-card">
+                        <span class="detail-icon">👁️</span>
+                        <p>Visibility</p>
+                        <h3 id="visibility">-- km</h3>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LOOKING AHEAD</p>
+                        <h2>5-day forecast</h2>
+                    </div>
+                </div>
+
+                <div class="forecast-grid" id="forecastGrid">
+                    <p class="forecast-placeholder">Your forecast will appear here.</p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>ATMOS<span>.</span> — A clearer view of the everyday.</p>
+                <p>Weather data powered by OpenWeatherMap</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
